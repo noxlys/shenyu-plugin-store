@@ -82,6 +82,7 @@ class EtcdDeploymentIT {
                 .withNetwork(network).withExposedPorts(9095)
                 .withEnv("ADMIN_JVM", "-Xms128m -Xmx768m")
                 .withEnv("spring.profiles.active", "h2")
+                .withEnv("shenyu.jwt.secretKey", "shenyu-plugin-store-harness-secret-key-for-local-tests")
                 .withEnv("shenyu.sync.websocket.enabled", "false")
                 .withEnv("shenyu.sync.etcd.url", "http://etcd:2379")
                 .waitingFor(Wait.forHttp("/actuator/health").forPort(9095).withStartupTimeout(Duration.ofMinutes(3)));

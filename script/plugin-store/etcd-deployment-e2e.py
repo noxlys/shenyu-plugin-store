@@ -27,6 +27,7 @@ SPEC = importlib.util.spec_from_file_location("admin_fixture", Path(__file__).wi
 API = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(API)
 STATE = Path(os.environ["ETCD_E2E_STATE"])
+RULE_NOT_FOUND = -102
 
 
 def route(path):
@@ -43,8 +44,13 @@ def await_route(path, expected):
         status, body = route(path)
         if expected and status == 200 and body == "etcd-e2e-upstream":
             return
-        if not expected and body != "etcd-e2e-upstream" and status >= 400:
-            return
+        if not expected and status == 200:
+            try:
+                result = json.loads(body)
+            except json.JSONDecodeError:
+                result = None
+            if isinstance(result, dict) and result.get("code") == RULE_NOT_FOUND:
+                return
         time.sleep(0.5)
     raise AssertionError(f"route {path}: status={status}, body={body!r}, expected matched={expected}")
 

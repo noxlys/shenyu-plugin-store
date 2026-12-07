@@ -42,6 +42,12 @@ external modules and the **core** version for retained ShenYu APIs.
 Gateway registration also requires the retained core
 `shenyu-spring-boot-starter-registry`; exclude its bundled providers and add the
 external `shenyu-registry-etcd`. The receiving gateway example POM shows this selection.
+For a gateway-only binary distribution using etcd instance registration, omit
+`shenyu-spring-boot-starter-client-common` and `shenyu-spring-boot-starter-client-beat`
+from its classpath. Both registration starters read `shenyu.register`; the gateway
+instance registry uses those settings in this deployment.
+Keep the gateway distribution's Netty artifacts together when adding the external
+dependencies. The Admin package also needs the Netty dependencies from the etcd runtime.
 The infrastructure and jetcd dependencies are transitive. For binary distributions,
 resolve the complete runtime dependency closure into `lib/`, remove superseded etcd
 JARs, and include the extension's LICENSE/NOTICE information in the custom package.

@@ -47,8 +47,14 @@ for role in admin bootstrap; do
   if [[ "${role}" == "bootstrap" ]]; then
     mvn -B -ntp -f "${REPO_DIR}/examples/etcd/gateway/pom.xml" dependency:copy-dependencies \
       -DincludeScope=runtime -DoutputDirectory="${RUNTIME_DIR}/${role}/external"
+    # Keep the complete Netty version already supplied by the gateway distribution.
+    rm -f "${RUNTIME_DIR}/${role}/external/"netty-*.jar
   fi
   cp "${RUNTIME_DIR}/${role}/external/"*.jar "${RUNTIME_DIR}/${role}/app/lib/"
+  if [[ "${role}" == "bootstrap" ]]; then
+    # The gateway instance registry owns shenyu.register in this distribution.
+    rm -f "${RUNTIME_DIR}/${role}/app/lib/"shenyu-spring-boot-starter-client-{common,beat}-*.jar
+  fi
   cp "${EXTENSION}/NOTICE" "${RUNTIME_DIR}/${role}/app/ETCD-NOTICE"
   cp "${EXTENSION}/LICENSE" "${RUNTIME_DIR}/${role}/app/ETCD-LICENSE"
   # Prove the runtime implementation is the store build, including the shared client.
