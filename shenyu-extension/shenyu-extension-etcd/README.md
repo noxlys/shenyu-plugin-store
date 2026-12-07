@@ -140,6 +140,9 @@ new external-artifact E2E launcher is the cutover validation path.
 
 Prepare current core APIs (including `shenyu-infra-common` and `shenyu-registry-core`)
 from the pinned main commit `5aa9517a8fb513c3afaa3606cfe8bfefb32fc5ad` using its Maven wrapper.
+Store CI builds etcd in a separate job with its own Maven repository because the
+general Store workflow uses an older core with the same snapshot version. The
+general workflow excludes etcd with `-Dskip-etcd-extension`.
 The receiving reactor builds all five children together:
 
 ```bash

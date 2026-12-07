@@ -27,6 +27,18 @@
     <modules>
         <module>shenyu-extension-consul</module>
         <module>shenyu-extension-polaris</module>
-        <module>shenyu-extension-etcd</module>
     </modules>
+    <profiles>
+        <profile>
+            <id>etcd-extension</id>
+            <activation>
+                <property>
+                    <name>!skip-etcd-extension</name>
+                </property>
+            </activation>
+            <modules>
+                <module>shenyu-extension-etcd</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
