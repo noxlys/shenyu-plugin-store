@@ -27,6 +27,11 @@ The initial verified core is `2.7.2-SNAPSHOT` built from
 artifacts and evidence, not a claim of publication to Maven Central or compatibility
 with every core version. Release/build matrix ownership remains with #7294/#7306.
 
+Run the contract suite with `-Dlegacy-contract-tests` against the core revision
+above. Store CI uses a separate Maven repository for this suite because the
+baseline Store build resolves the same snapshot coordinates from an older core
+revision that predates isolated forks and a fresh chain per subscription.
+
 ```xml
 <dependency>
     <groupId>org.apache.shenyu</groupId>

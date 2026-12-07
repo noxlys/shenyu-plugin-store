@@ -58,4 +58,28 @@
             <artifactId>reactor-netty-http</artifactId>
         </dependency>
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>store-core-fixtures</id>
+            <activation>
+                <property>
+                    <name>!legacy-contract-tests</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <testExcludes>
+                                <testExclude>**/LegacyPluginContractKitTest.java</testExclude>
+                            </testExcludes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
