@@ -28,5 +28,18 @@ limitations under the License.
         <module>shenyu-registry-eureka</module>
         <module>shenyu-spring-boot-starter-registry-eureka</module>
     </modules>
+    <properties>
+        <eureka.test.plugin.version>3.5.3</eureka.test.plugin.version>
+    </properties>
+    <build>
+        <plugins>
+            <!-- Align JUnit Platform discovery with the selected ShenYu BOM. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${eureka.test.plugin.version}</version>
+            </plugin>
+        </plugins>
+    </build>
 </project>
 
