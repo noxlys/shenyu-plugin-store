@@ -39,10 +39,12 @@ source pair rather than an older cached core snapshot. This source-pair update
 does not establish a published compatibility matrix or an upstream CI pass.
 
 The provider keeps its packages, non-singleton @Join annotation, eureka type key,
-SPI resource and existing lease/registration behavior. Runtime parity testing also
-corrects identity-only update comparison: changed upstream payloads produce updates;
-an IP/port change removes the old URL before adding its replacement. Polling-failure
-recovery remains covered.
+SPI resource and existing lease/registration behavior. Discovery uses the same
+IP and port for the initial snapshot and later updates. An instance moving to a
+new address publishes the replacement before the old address is removed. When
+another instance still serves the old address, the provider keeps it and reports
+the takeover as an update. Changes to the upstream payload at an unchanged
+address also produce updates.
 No core factory dispatch or enum/SQL key changes are needed. It resolves through
 ShenyuInstanceRegisterRepositoryFactory with an external provider JAR.
 This transfer does not redesign Eureka instance identity, authentication or refresh policy.
