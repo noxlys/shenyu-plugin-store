@@ -28,6 +28,7 @@
     <artifactId>shenyu-extension-apollo</artifactId>
 
     <properties>
+        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
         <apollo.version>2.1.0</apollo.version>
     </properties>
 
@@ -45,6 +46,17 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Align JUnit Platform discovery with the selected ShenYu BOM. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+            </plugin>
+        </plugins>
+    </build>
 
     <modules>
         <module>shenyu-admin-listener-apollo</module>

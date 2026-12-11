@@ -59,6 +59,7 @@
                     <artifactSet>
                         <excludes>
                             <exclude>org.apache.shenyu:shenyu-common</exclude>
+                            <exclude>org.apache.shenyu:shenyu-register-protocol</exclude>
                             <exclude>org.apache.shenyu:shenyu-spi</exclude>
                             <exclude>org.apache.shenyu:shenyu-admin-listener-api</exclude>
                             <exclude>org.apache.shenyu:shenyu-sync-data-api</exclude>
