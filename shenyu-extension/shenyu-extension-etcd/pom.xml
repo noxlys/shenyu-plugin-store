@@ -28,6 +28,7 @@
     <artifactId>shenyu-extension-etcd</artifactId>
 
     <properties>
+        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
         <jetcd-core.version>0.7.3</jetcd-core.version>
         <grpc.version>1.65.1</grpc.version>
     </properties>
@@ -41,6 +42,17 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Align JUnit Platform discovery with the selected ShenYu BOM. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+            </plugin>
+        </plugins>
+    </build>
 
     <modules>
         <module>shenyu-infra-etcd</module>
